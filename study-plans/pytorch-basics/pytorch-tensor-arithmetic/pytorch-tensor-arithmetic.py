@@ -7,14 +7,13 @@ def tensor_op(x: torch.Tensor, y: torch.Tensor, op: str) -> torch.Tensor:
     x = x.to(dtype=torch.float32)
     y = y.to(dtype=torch.float32)
 
-    if op == 'add':
-      return torch.add(x,y)
-    elif op == 'matmul':
-      return torch.matmul(x,y)
-    elif op == 'power':
-      return torch.pow(x,y)
-    elif op == 'multiply':
-      return torch.mul(x,y)
-    elif op == 'max':
-      return torch.max(x,y)
-      
+    if op == "add":
+        return torch.add(x,y)
+    elif op == "matmul":
+        return x @ y 
+    elif op == "power":
+        return torch.pow(x,y)
+    elif op == "max":
+        return torch.maximum(x,y)
+    elif op == "multiply":
+        return torch.mul(x,y)
