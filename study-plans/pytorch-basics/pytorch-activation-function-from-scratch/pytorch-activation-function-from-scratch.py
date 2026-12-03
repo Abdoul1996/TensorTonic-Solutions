@@ -1,19 +1,17 @@
 import torch
+import torch.nn.functional as F
 
 def activate(x: torch.Tensor, method: str = "relu") -> torch.Tensor:
     """
     Returns a float32 tensor with the same shape as x.
     """
     x = x.to(dtype=torch.float32)
-    if method == 'relu':
-      return torch.clamp(x, min=0)
-    elif method == 'leaky_relu':
-      return torch.where(x > 0, x, 0.01*x)
-    elif method == 'sigmoid':
-      return 1 / (1 + torch.exp(-x))
-    elif method == 'tanh':
-      magnitude = torch.where(x >= 0, x, -x)
-      decay = torch.exp(-2 * magnitude)
-      positive = (1 - decay) / (1 + decay)
-      return torch.where(x >= 0, positive, - positive)
-    
+
+    if method == "relu":
+        return torch.relu(x)
+    elif method == "sigmoid":
+        return torch.sigmoid(x)
+    elif method == "tanh":
+        return torch.tanh(x)
+    elif method == "leaky_relu":
+        return F.leaky_relu(x, negative_slope=0.01)
