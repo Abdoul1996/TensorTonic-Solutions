@@ -28,7 +28,7 @@ Breakdown:
 1. store parameters weight and bias 
 
 1. we need to initializa the weight and bias and set seed = 42
-2. w = torch.rand(size of x)
+2. self.w = torch.rand(size of x)
 3. b = 0.0
 2. create layers here
 3. Forward:
